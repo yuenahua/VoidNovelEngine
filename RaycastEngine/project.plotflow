@@ -1,0 +1,45 @@
+{
+  "project_id": "sample_plotflow_001",
+  "project_name": "剧情与攻略示例项目",
+  "format_version": "1.0",
+  "variables": [
+    {"name": "score", "type": "number", "value": 50, "description": "好感度"},
+    {"name": "flag", "type": "bool", "value": false, "description": "特殊事件触发标记"},
+    {"name": "name", "type": "string", "value": "玩家", "description": "主角名字"}
+  ],
+  "nodes": [
+    {"id": 1, "type_id": "start", "title": "开始", "position": {"x": 80, "y": 200}, "data": {}, "input_pins": [], "output_pins": []},
+    {"id": 2, "type_id": "dialogue", "title": "剧情·初遇", "position": {"x": 380, "y": 120}, "data": {"speaker": "少女", "text": "你好，欢迎来到这个世界！\n我叫艾丽卡。"}, "input_pins": [], "output_pins": []},
+    {"id": 3, "type_id": "dialogue", "title": "剧情·询问名字", "position": {"x": 380, "y": 260}, "data": {"speaker": "艾丽卡", "text": "你叫什么名字呢？"}, "input_pins": [], "output_pins": []},
+    {"id": 4, "type_id": "choice", "title": "选项·回答", "position": {"x": 680, "y": 180}, "data": {"options": {}}, "input_pins": [], "output_pins": []},
+    {"id": 5, "type_id": "dialogue", "title": "剧情·友好路线", "position": {"x": 980, "y": 80}, "data": {"speaker": "艾丽卡", "text": "嗯，我们做朋友吧！"}, "input_pins": [], "output_pins": []},
+    {"id": 6, "type_id": "dialogue", "title": "剧情·冷漠路线", "position": {"x": 980, "y": 200}, "data": {"speaker": "艾丽卡", "text": "……你还真是冷淡呢。"}, "input_pins": [], "output_pins": []},
+    {"id": 7, "type_id": "branch", "title": "条件判断·好感度", "position": {"x": 1280, "y": 140}, "data": {"condition": "score >= 50"}, "input_pins": [], "output_pins": []},
+    {"id": 8, "type_id": "cg", "title": "CG·夕阳", "position": {"x": 1580, "y": 80}, "data": {"description": "夕阳下，两人并肩而行。"}, "input_pins": [], "output_pins": []},
+    {"id": 9, "type_id": "quest", "title": "任务·寻找钥匙", "position": {"x": 1580, "y": 220}, "data": {"pre_condition": "score >= 30", "reward": "神秘钥匙 +1"}, "input_pins": [], "output_pins": []},
+    {"id": 10, "type_id": "ending", "title": "结局·真结局", "position": {"x": 1880, "y": 80}, "data": {"ending_kind": "真结局"}, "input_pins": [], "output_pins": []},
+    {"id": 11, "type_id": "ending", "title": "结局·普通结局", "position": {"x": 1880, "y": 220}, "data": {"ending_kind": "普通"}, "input_pins": [], "output_pins": []},
+    {"id": 12, "type_id": "comment", "title": "注释·提示", "position": {"x": 80, "y": 400}, "data": {"text": "示例项目：演示剧情与攻略混合流程。"}, "input_pins": [], "output_pins": []},
+    {"id": 13, "type_id": "battle", "title": "战斗·守卫者", "position": {"x": 380, "y": 420}, "data": {"difficulty": "普通", "drop": "铜币"}, "input_pins": [], "output_pins": []},
+    {"id": 14, "type_id": "item", "title": "物品·药水", "position": {"x": 680, "y": 420}, "data": {"item": "治疗药水"}, "input_pins": [], "output_pins": []},
+    {"id": 15, "type_id": "map", "title": "地图·城镇", "position": {"x": 980, "y": 420}, "data": {"location": "自由之城"}, "input_pins": [], "output_pins": []}
+  ],
+  "edges": [
+    {"id": 101, "source": 1, "source_pin": "out", "target": 2, "target_pin": "in", "condition": ""},
+    {"id": 102, "source": 2, "source_pin": "out", "target": 3, "target_pin": "in", "condition": ""},
+    {"id": 103, "source": 3, "source_pin": "out", "target": 4, "target_pin": "in", "condition": ""},
+    {"id": 104, "source": 4, "source_pin": "out", "target": 5, "target_pin": "in", "condition": ""},
+    {"id": 105, "source": 4, "source_pin": "out", "target": 6, "target_pin": "in", "condition": ""},
+    {"id": 106, "source": 5, "source_pin": "out", "target": 7, "target_pin": "in", "condition": ""},
+    {"id": 107, "source": 6, "source_pin": "out", "target": 7, "target_pin": "in", "condition": ""},
+    {"id": 108, "source": 7, "source_pin": "out", "target": 8, "target_pin": "in", "condition": "score >= 50"},
+    {"id": 109, "source": 7, "source_pin": "out", "target": 9, "target_pin": "in", "condition": "score < 50"},
+    {"id": 110, "source": 8, "source_pin": "out", "target": 10, "target_pin": "in", "condition": ""},
+    {"id": 111, "source": 9, "source_pin": "out", "target": 11, "target_pin": "in", "condition": ""},
+    {"id": 112, "source": 13, "source_pin": "out", "target": 14, "target_pin": "in", "condition": ""},
+    {"id": 113, "source": 14, "source_pin": "out", "target": 15, "target_pin": "in", "condition": ""}
+  ],
+  "groups": [],
+  "viewport": {"zoom": 1.0, "pan_x": 0, "pan_y": 0},
+  "settings": {"dark_mode": true, "show_grid": true, "grid_size": 20}
+}
